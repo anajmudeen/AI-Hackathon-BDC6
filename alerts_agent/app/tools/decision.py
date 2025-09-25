@@ -1,5 +1,14 @@
 # app/tools/decision.py
 def decide(alert_row: dict, ml_pred: dict) -> dict:
+    """Decide whether to suppress or forward an alert based on ML predictions and rules.
+    
+    Args:
+        alert_row: Alert data dictionary with fields like host, title, severity, etc.
+        ml_pred: ML prediction dictionary with predicted_label and predicted_label_probs
+        
+    Returns:
+        Decision result with 'decision' and 'reason' fields
+    """
     # alert_row = the alert fields (host, title, severity, etc.)
     # ml_pred = { predicted_label: 'suppress'/'keep', predicted_label_probs: {...} }
 

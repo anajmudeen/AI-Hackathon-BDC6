@@ -2,7 +2,8 @@
 import asyncio
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
-from app.agent_root import get_agent
+from google.genai.types import Content, Part
+from .agent_root import get_agent
 
 async def run_demo():
     agent = get_agent()
@@ -10,8 +11,10 @@ async def run_demo():
     session = await session_service.create_session(app_name="alerts_app", user_id="devuser")
     runner = Runner(agent=agent, session_service=session_service, app_name="alerts_app")
 
-    prompt = "Process up to 100 pending alerts now and summarize."
-    async for ev in runner.run_async(user_id="devuser", session_id=session.id, new_message=prompt):
+    prompt_text = "Process up to 100 pending alerts now and summarize."
+    message = Content(parts=[Part.from_text(text=prompt_text)], role="user")
+    
+    async for ev in runner.run_async(user_id="devuser", session_id=session.id, new_message=message):
         # print streaming parts
         if ev.content and ev.content.parts:
             print(ev.content.parts[0].text)

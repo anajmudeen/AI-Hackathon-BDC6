@@ -3,6 +3,14 @@ import os, requests
 SLACK_WEBHOOK = os.getenv("SLACK_WEBHOOK", "")
 
 def forward_to_slack(payload: dict):
+    """Forward actionable alert to target Slack channel.
+    
+    Args:
+        payload: Alert dictionary with decision, alert_id, and reason fields
+        
+    Returns:
+        Forwarding status with result information
+    """
     text = f"{payload.get('decision')} | {payload.get('alert_id')} | {payload.get('reason')}"
     if not SLACK_WEBHOOK:
         return {"status":"skipped", "note":"no webhook set"}
